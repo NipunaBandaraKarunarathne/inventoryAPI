@@ -28,4 +28,10 @@ public class InventoryService {
         }.getType());
     }
 
+    public InventoryDTO addInventory(InventoryDTO inventoryDTO) {
+        inventoryRepo.save(modelMapper.map(inventoryDTO, Inventory.class));
+        return inventoryDTO;
+
+    }
+
 }
