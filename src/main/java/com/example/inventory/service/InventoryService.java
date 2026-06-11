@@ -34,4 +34,25 @@ public class InventoryService {
 
     }
 
+public InventoryDTO getInventoryById(Integer inventoryId) {
+    Inventory inventory = inventoryRepo.getInventoryById(inventoryId);
+
+    if (inventory == null) {
+        throw new RuntimeException(
+            "Inventory not found with id: " + inventoryId);
+    }
+
+    return modelMapper.map(inventory, InventoryDTO.class);
+}
+
+        public InventoryDTO updateInventory(InventoryDTO inventoryDTO) {
+        inventoryRepo.save(modelMapper.map(inventoryDTO, Inventory.class));
+        return inventoryDTO;
+    }
+
+    public String deleteInventory(Integer inventoryId) {
+        inventoryRepo.deleteById(inventoryId);
+        return "Order deleted";
+    }
+
 }
